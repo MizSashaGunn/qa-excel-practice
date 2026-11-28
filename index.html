@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA Excel Practice</title>
+<meta name="description" content="A free Excel workbook for practising QA analyst skills on made-up call-centre data, with self-checking exercises and a Power BI guide.">
+<style>
+/* Same look as the quality tools: gray for context, blue for what matters, teal for the tool itself. */
+:root{
+  --bg:#ffffff; --ink:#1f2933; --ink2:#52606d; --ink3:#5a6673; --line:#e4e7eb; --soft:#f5f7fa;
+  --teal:#0b6e72; --teal-bg:#e2f3f2; --blue:#1756a9; --blue-bg:#e6eefa;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#10181d; --ink:#e6edf1; --ink2:#aab7c2; --ink3:#8e9ba6; --line:#26343d; --soft:#16222a;
+  --teal:#4fc4bd; --teal-bg:#123232; --blue:#7cb1ff; --blue-bg:#172a45; color-scheme:dark;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font)}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:16px}
+.step{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+section{margin-top:36px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{display:inline-block;font:inherit;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:9px 16px}
+.btn:hover{border-color:var(--teal);color:var(--teal)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:var(--bg);font-weight:600}
+.btn.primary:hover{opacity:.9;color:var(--bg)}
+.btn small{display:block;font-size:12px;font-weight:400;opacity:.85}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+ol,ul{padding-left:22px}
+li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:6px}
+th{text-align:left;color:var(--ink2);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{white-space:nowrap;font-weight:600}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.note{color:var(--ink2);font-size:15px;margin-top:12px;padding-left:12px;border-left:3px solid var(--teal)}
+.key{color:var(--blue);font-weight:700}
+.foot{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink3);font-size:13px;text-align:center;line-height:1.6}
+.foot a,.note a,.sub a,td a,li a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>QA Excel Practice</h1>
+  <div class="sub">A free workbook for practising the Excel skills QA Analyst job ads ask for, on made-up call-centre data. Every exercise checks itself.</div>
+
+  <section>
+    <div class="step">Download</div>
+    <div class="dl">
+      <a class="btn primary" href="qa-excel-practice.xlsx" download>Excel workbook<small>.xlsx, about 55 KB</small></a>
+      <a class="btn" href="calls.csv" download>calls.csv<small>for Power BI, 720 rows</small></a>
+      <a class="btn" href="agents.csv" download>agents.csv<small>for Power BI, 30 rows</small></a>
+    </div>
+    <p class="note">The data is the same as the <a href="../qa-sql-lab/">QA SQL Lab</a>, so your Excel answers and SQL answers will match. Everything is invented: agents are ID numbers only, with no names and no real customers.</p>
+  </section>
+
+  <section>
+    <div class="step">What's inside</div>
+    <table>
+      <thead><tr><th scope="col">Sheet</th><th scope="col">What you do</th></tr></thead>
+      <tbody>
+        <tr><td>Exercises</td><td>10 questions a QA team really asks, from counting calls to comparing customer scores. Type a formula in the yellow cell, and the Check column says "Correct". You'll practise <code>COUNTIF</code>, <code>COUNTIFS</code>, <code>AVERAGEIFS</code>, <code>XLOOKUP</code> (or <code>INDEX</code>/<code>MATCH</code>), and a pivot table.</td></tr>
+        <tr><td>Weekly trend</td><td>Fill in 12 weekly pass rates, then make a chart that tells the story: gray line, the drop in blue, and a title that says what happened.</td></tr>
+        <tr><td>Calls, Agents</td><td>The data, set up as Excel tables.</td></tr>
+        <tr><td>Answer key</td><td>Every formula, explained, plus a <span class="key">health check</span> that should say OK on every row.</td></tr>
+        <tr><td>Power BI guide</td><td>Nine steps to a small QA dashboard in Power BI Desktop, using the CSV files.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="step">No Excel? No problem</div>
+    <ol>
+      <li>Sign in to the free web version of Excel with a Microsoft account.</li>
+      <li>Upload <code>qa-excel-practice.xlsx</code> and open it.</li>
+      <li>Open the <b>Answer key</b> sheet and check the health check says <b>All OK</b>. Then start on <b>Exercises</b>.</li>
+    </ol>
+    <p class="note">It also works in Excel 365 and Excel 2019 or later. <code>XLOOKUP</code> needs Excel 365 or the web version, and older versions can use <code>INDEX</code> and <code>MATCH</code> instead, which the hints explain.</p>
+  </section>
+
+  <section>
+    <div class="step">Next</div>
+    <p class="sub" style="margin:0">Found the weekly drop? Paste the 12 numbers into the <a href="../control-chart-playground/">Control Chart Playground</a> to test whether it's a real change or just noise.</p>
+  </section>
+
+  <footer class="foot">
+    <p>This page doesn't save anything and has no cookies, analytics or tracking. The files download straight from this site. The site is hosted on GitHub Pages, and GitHub may log visitors' IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.</p>
+    <p>Excel and Power BI are trademarks of Microsoft. This is an independent learning project, not affiliated with or endorsed by Microsoft.</p>
+    <p>Made by Sasha Gunn · Built with Claude · MIT License</p>
+  </footer>
+</div>
+</body>
+</html>
